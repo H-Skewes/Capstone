@@ -10,8 +10,31 @@
   "subject": "URGENT: Your Account Will Be Disabled",
   "receivedDateTime": "2026-11-07T14:30:00Z",
   "body": {
-    "contentType": "text",
-    "content": "Your company account has been flagged for suspicious activity. To prevent your account from being disabled, verify your login immediately at https://login.fake-company.example/verify"
+    "contentType": "html",
+    "content": "<html><body><p>Your company account has been flagged for suspicious activity.</p><p>Please verify your login immediately.</p><a href=\"https://login.fake-company.example/verify\">Verify Account</a><p>Contact support at https://support.fake-company.example/help</p></body></html>"
   },
-  "hasAttachments": false
+  "hasAttachments": true,
+  "attachments": [
+    {
+      "id": "attachment-001",
+      "name": "Account_Verification.pdf",
+      "contentType": "application/pdf",
+      "size": 24576,
+      "isInline": false
+    }
+  ],
+  "internetMessageHeaders": [
+    {
+      "name": "Authentication-Results",
+      "value": "spf=fail; dkim=fail; dmarc=fail"
+    },
+    {
+      "name": "Reply-To",
+      "value": "support@fake-company.example"
+    },
+    {
+      "name": "Return-Path",
+      "value": "bounce@fake-company.example"
+    }
+  ]
 }
