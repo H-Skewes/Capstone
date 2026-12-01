@@ -205,6 +205,60 @@ class TestEmailExtraction(unittest.TestCase):
         self.assertEqual(result.attachments, [])
 
 
+
+from src.handlers.inbox_event_handler import handle_inbox_event
+
+
+class TestInboxEventHandler(unittest.TestCase):
+
+    def test_json_output(self):
+        mock_file = (
+            Path(__file__).parent
+            / "test_phising_email.json"
+        )
+
+        with open(mock_file, "r", encoding="utf-8") as file:
+            email_data = json.load(file)
+
+        result = handle_inbox_event(email_data)
+
+        self.assertIsInstance(result, str)
+
+        parsed = json.loads(result)
+
+        self.assertEqual(
+            parsed["message_id"],
+            "mock-phishing-001"
+        )
+        self.assertEqual(
+            parsed["sender"],
+            "it-support@fake-company.example"
+        )
+        self.assertEqual(
+            parsed["sender_domain"],
+            "fake-company.example"
+        )
+        self.assertEqual(len(parsed["urls"]), 2)
+        self.assertTrue(parsed["has_attachments"])
+        self.assertEqual(len(parsed["attachments"]), 1)
+        self.assertEqual(len(parsed["headers"]), 3)
+
+    def test_empty_event(self):
+        result = json.loads(handle_inbox_event({}))
+
+        self.assertEqual(result["message_id"], "")
+        self.assertEqual(result["sender"], "")
+        self.assertEqual(result["urls"], [])
+        self.assertFalse(result["has_attachments"])
+
+    def test_invalid_event(self):
+        with self.assertRaises(TypeError):
+            handle_inbox_event("invalid event")
+
+    def test_null_event(self):
+        with self.assertRaises(TypeError):
+            handle_inbox_event(None)
+
+
 if __name__ == "__main__":
     unittest.main()
-
