@@ -45,11 +45,11 @@ Python 3.12 was used during development and testing.
 
 From the EventHandler directory, run:
 
-```bash
+bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
-```
+
 
 The extraction and JSON conversion functionality uses
 Python's standard library and does not require external
@@ -59,9 +59,9 @@ runtime dependencies.
 
 From the EventHandler directory, run:
 
-```bash
+bash
 python -m pytest tests/ -v --cov=src.utils.email_utils --cov=src.models.email --cov=src.handlers.inbox_event_handler --cov-report=term-missing --cov-fail-under=80
-```
+
 
 ## Test Results
 
@@ -100,7 +100,7 @@ The output contains the following fields:
 
 Example usage:
 
-```python
+python
 import json
 from pathlib import Path
 from src.handlers.inbox_event_handler import handle_inbox_event
@@ -112,7 +112,7 @@ email_data = json.loads(
 result = handle_inbox_event(email_data)
 
 print(json.dumps(json.loads(result), indent=4))
-```
+
 
 The resulting JSON is intended to be passed to the
 Event Hub component for further processing.
