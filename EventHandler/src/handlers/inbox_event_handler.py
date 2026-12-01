@@ -1,19 +1,19 @@
-"""
-Inbox Event Handler
-Phishing Spot - AI Phishing Agent
+"""Inbox event handler for email extraction and JSON conversion."""
 
- Tasked with handling incoming phishing email events.
+import json
+from dataclasses import asdict
 
-Planned Feautures:
-1. Receive notifications about reported phishing emails.
-2. Identify the reported email.
-3. Request email data through Microsoft Graph API.
-4. Send the email to the context builder for analysis.
-"""
+from src.utils.email_utils import extract_email
 
 
 def handle_inbox_event(event):
+    """Receive Microsoft Graph-style email data, extract relevant
+    information, and return a JSON-formatted string.
     """
-    Space for the inbox event handling logic I'll add later.
-    """
-    pass
+    if not isinstance(event, dict):
+        raise TypeError("Email event must be a dictionary")
+
+    email = extract_email(event)
+    email_dict = asdict(email)
+
+    return json.dumps(email_dict)
