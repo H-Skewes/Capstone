@@ -1,4 +1,3 @@
-
 def parse_email(email_data):
     """
     Receives email from email extractors, then retturns a distionary for the context builder.
