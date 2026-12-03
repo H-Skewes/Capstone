@@ -68,7 +68,7 @@ Testing was completed on December 1, 2026. All 18 tests passed and the three mod
 
 The handle_inbox_event() function takes in a Microsoft Graph-style email dictionary and returns a JSON string containing the extracted email information.
 
-Below is an example of the JSON output structure using the mock phishing email.
+ example of the JSON output structure using the mock phishing email.
 
     {
         "message_id": "mock-phishing-001",
