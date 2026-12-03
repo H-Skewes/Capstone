@@ -1,0 +1,501 @@
+[
+  {
+    "ticket_id": 1047,
+    "date_time": "12/03/2026 09:52 AM",
+    "review_process": "Not Started",
+    "ticket_status": "Open",
+    "ticket_priority": "Critical",
+    "assigned_user_id": null,
+    "notes": [],
+    "email": {
+      "message_id": "AAMkAGI2-1047",
+      "sender": "it-support@fake-company.example",
+      "sender_domain": "fake-company.example",
+      "subject": "URGENT: Your Account Will Be Disabled",
+      "body": "Your company account has been flagged for suspicious activity. Please verify your login immediately. Verify Account Contact support at https://support.fake-company.example/help",
+      "received_time": "2026-12-03T15:52:00Z",
+      "urls": [
+        "https://login.fake-company.example/verify",
+        "https://support.fake-company.example/help"
+      ],
+      "has_attachments": true,
+      "attachments": [
+        {
+          "id": "attachment-001",
+          "name": "Account_Verification.pdf",
+          "content_type": "application/pdf",
+          "size": 24576,
+          "is_inline": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authentication-Results",
+          "value": "spf=fail; dkim=fail; dmarc=fail"
+        },
+        {
+          "name": "Reply-To",
+          "value": "support@fake-company.example"
+        },
+        {
+          "name": "Return-Path",
+          "value": "bounce@fake-company.example"
+        }
+      ]
+    },
+    "context": {
+      "sender_domain": "fake-company.example",
+      "urls": [
+        "https://login.fake-company.example/verify",
+        "https://support.fake-company.example/help"
+      ],
+      "contains_urls": true,
+      "urgent_language": true,
+      "credential_request": true,
+      "ip_address_urls": []
+    },
+    "ai_analysis": {
+      "classification": "Phishing",
+      "risk_score": 94,
+      "reasoning": "The message impersonates internal IT support and pressures the recipient to verify credentials on an external look-alike domain. SPF, DKIM and DMARC all fail, and the Reply-To differs from the sender. The attached PDF named for account verification is a common lure.",
+      "indicators": [
+        {
+          "name": "Authentication failure",
+          "detail": "SPF, DKIM and DMARC all failed for the sending domain.",
+          "severity": "high"
+        },
+        {
+          "name": "Credential harvesting link",
+          "detail": "Link text 'Verify Account' points to login.fake-company.example.",
+          "severity": "high"
+        },
+        {
+          "name": "Urgency",
+          "detail": "Subject threatens account suspension.",
+          "severity": "medium"
+        },
+        {
+          "name": "Reply-To mismatch",
+          "detail": "Replies are routed to a different mailbox than the sender.",
+          "severity": "medium"
+        },
+        {
+          "name": "Lure attachment",
+          "detail": "Account_Verification.pdf attached to a credential request.",
+          "severity": "medium"
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "analyzed_at": "2026-12-03T15:52:00Z"
+    }
+  },
+  {
+    "ticket_id": 1046,
+    "date_time": "12/03/2026 08:17 AM",
+    "review_process": "In Review",
+    "ticket_status": "Open",
+    "ticket_priority": "High",
+    "assigned_user_id": 204,
+    "notes": [
+      {
+        "user_id": 204,
+        "text": "Two other users in Finance reported the same message."
+      }
+    ],
+    "email": {
+      "message_id": "AAMkAGI2-1046",
+      "sender": "payroll@hr-portal-update.example",
+      "sender_domain": "hr-portal-update.example",
+      "subject": "Action required: confirm your direct deposit details",
+      "body": "Hello, as part of our year-end payroll audit all employees must re-confirm their direct deposit information before Friday. Failure to do so may delay your next paycheck. Confirm here: http://185.220.101.44/payroll/confirm",
+      "received_time": "2026-12-03T14:17:00Z",
+      "urls": [
+        "http://185.220.101.44/payroll/confirm"
+      ],
+      "has_attachments": false,
+      "attachments": [],
+      "headers": [
+        {
+          "name": "Authentication-Results",
+          "value": "spf=softfail; dkim=none; dmarc=fail"
+        },
+        {
+          "name": "Return-Path",
+          "value": "noreply@hr-portal-update.example"
+        }
+      ]
+    },
+    "context": {
+      "sender_domain": "hr-portal-update.example",
+      "urls": [
+        "http://185.220.101.44/payroll/confirm"
+      ],
+      "contains_urls": true,
+      "urgent_language": true,
+      "credential_request": false,
+      "ip_address_urls": [
+        "http://185.220.101.44/payroll/confirm"
+      ]
+    },
+    "ai_analysis": {
+      "classification": "Phishing",
+      "risk_score": 88,
+      "reasoning": "Payroll diversion attempt. The link goes to a raw IP address over plain HTTP rather than a company domain, the sending domain is not affiliated with the organization, and the message uses a deadline tied to pay to create pressure.",
+      "indicators": [
+        {
+          "name": "IP address URL",
+          "detail": "Link points to 185.220.101.44 instead of a hostname.",
+          "severity": "high"
+        },
+        {
+          "name": "Unencrypted link",
+          "detail": "Destination uses http:// rather than https://.",
+          "severity": "medium"
+        },
+        {
+          "name": "Financial pretext",
+          "detail": "Requests changes to direct deposit information.",
+          "severity": "high"
+        },
+        {
+          "name": "Deadline pressure",
+          "detail": "Threatens a delayed paycheck.",
+          "severity": "medium"
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "analyzed_at": "2026-12-03T14:17:00Z"
+    }
+  },
+  {
+    "ticket_id": 1045,
+    "date_time": "12/02/2026 04:41 PM",
+    "review_process": "Not Started",
+    "ticket_status": "Open",
+    "ticket_priority": "Medium",
+    "assigned_user_id": null,
+    "notes": [],
+    "email": {
+      "message_id": "AAMkAGI2-1045",
+      "sender": "notifications@docshare-files.example",
+      "sender_domain": "docshare-files.example",
+      "subject": "Megan shared \"Q4 Budget Review.xlsx\" with you",
+      "body": "Megan Torres has shared a file with you. Q4 Budget Review.xlsx. Open in DocShare: https://docshare-files.example/s/8f2KqL. This link will expire in 48 hours.",
+      "received_time": "2026-12-02T22:41:00Z",
+      "urls": [
+        "https://docshare-files.example/s/8f2KqL"
+      ],
+      "has_attachments": false,
+      "attachments": [],
+      "headers": [
+        {
+          "name": "Authentication-Results",
+          "value": "spf=pass; dkim=pass; dmarc=none"
+        }
+      ]
+    },
+    "context": {
+      "sender_domain": "docshare-files.example",
+      "urls": [
+        "https://docshare-files.example/s/8f2KqL"
+      ],
+      "contains_urls": true,
+      "urgent_language": false,
+      "credential_request": false,
+      "ip_address_urls": []
+    },
+    "ai_analysis": {
+      "classification": "Suspicious",
+      "risk_score": 61,
+      "reasoning": "A generic file-share notification from a service that is not used by the organization. Authentication passes for the sending domain, but the domain was registered recently and the display name references an internal employee. No credential request is visible in the body, but the landing page is unknown.",
+      "indicators": [
+        {
+          "name": "Unfamiliar file-share service",
+          "detail": "docshare-files.example is not an approved service.",
+          "severity": "medium"
+        },
+        {
+          "name": "Expiring link",
+          "detail": "States the link expires in 48 hours.",
+          "severity": "low"
+        },
+        {
+          "name": "Internal name reference",
+          "detail": "Uses an employee's name to build trust.",
+          "severity": "low"
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "analyzed_at": "2026-12-02T22:41:00Z"
+    }
+  },
+  {
+    "ticket_id": 1044,
+    "date_time": "12/02/2026 01:05 PM",
+    "review_process": "Escalated",
+    "ticket_status": "Open",
+    "ticket_priority": "High",
+    "assigned_user_id": 117,
+    "notes": [
+      {
+        "user_id": 117,
+        "text": "Escalated to IR. Attachment detonated in sandbox, macro attempts outbound connection."
+      }
+    ],
+    "email": {
+      "message_id": "AAMkAGI2-1044",
+      "sender": "accounts@northwind-supply.example",
+      "sender_domain": "northwind-supply.example",
+      "subject": "RE: Invoice #INV-20931 overdue",
+      "body": "Hi, please find the overdue invoice attached. Kindly process payment today to avoid service interruption. Enable editing to view the full document. Regards, Accounts Receivable",
+      "received_time": "2026-12-02T19:05:00Z",
+      "urls": [],
+      "has_attachments": true,
+      "attachments": [
+        {
+          "id": "attachment-002",
+          "name": "INV-20931.docm",
+          "content_type": "application/vnd.ms-word.document.macroEnabled.12",
+          "size": 88412,
+          "is_inline": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authentication-Results",
+          "value": "spf=pass; dkim=fail; dmarc=fail"
+        },
+        {
+          "name": "Reply-To",
+          "value": "ar-dept@protonmail.example"
+        },
+        {
+          "name": "Return-Path",
+          "value": "accounts@northwind-supply.example"
+        },
+        {
+          "name": "X-Originating-IP",
+          "value": "[91.215.85.12]"
+        }
+      ]
+    },
+    "context": {
+      "sender_domain": "northwind-supply.example",
+      "urls": [],
+      "contains_urls": false,
+      "urgent_language": true,
+      "credential_request": false,
+      "ip_address_urls": []
+    },
+    "ai_analysis": {
+      "classification": "Phishing",
+      "risk_score": 91,
+      "reasoning": "Invoice-themed message carrying a macro-enabled Word document and instructing the user to enable editing, which is how macro malware is commonly executed. DKIM and DMARC fail and replies go to a free-mail address.",
+      "indicators": [
+        {
+          "name": "Macro-enabled attachment",
+          "detail": "INV-20931.docm can run code when editing is enabled.",
+          "severity": "high"
+        },
+        {
+          "name": "Enable-editing instruction",
+          "detail": "Body tells the user to enable editing.",
+          "severity": "high"
+        },
+        {
+          "name": "Reply-To to free-mail",
+          "detail": "Replies go to a protonmail address.",
+          "severity": "medium"
+        },
+        {
+          "name": "DKIM / DMARC failure",
+          "detail": "Message signature did not validate.",
+          "severity": "medium"
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "analyzed_at": "2026-12-02T19:05:00Z"
+    }
+  },
+  {
+    "ticket_id": 1043,
+    "date_time": "12/02/2026 10:22 AM",
+    "review_process": "Not Started",
+    "ticket_status": "Open",
+    "ticket_priority": "Low",
+    "assigned_user_id": null,
+    "notes": [],
+    "email": {
+      "message_id": "AAMkAGI2-1043",
+      "sender": "newsletter@campus-events.example",
+      "sender_domain": "campus-events.example",
+      "subject": "This week on campus: winter food drive & finals hours",
+      "body": "Library hours are extended for finals week. The winter food drive runs through December 12. Details: https://campus-events.example/winter",
+      "received_time": "2026-12-02T16:22:00Z",
+      "urls": [
+        "https://campus-events.example/winter"
+      ],
+      "has_attachments": false,
+      "attachments": [],
+      "headers": [
+        {
+          "name": "Authentication-Results",
+          "value": "spf=pass; dkim=pass; dmarc=pass"
+        }
+      ]
+    },
+    "context": {
+      "sender_domain": "campus-events.example",
+      "urls": [
+        "https://campus-events.example/winter"
+      ],
+      "contains_urls": true,
+      "urgent_language": false,
+      "credential_request": false,
+      "ip_address_urls": []
+    },
+    "ai_analysis": {
+      "classification": "Legitimate",
+      "risk_score": 12,
+      "reasoning": "Routine newsletter from a domain with passing SPF, DKIM and DMARC. No credential requests, urgency, or attachments. The single link matches the sending domain.",
+      "indicators": [
+        {
+          "name": "Authentication passed",
+          "detail": "SPF, DKIM and DMARC all pass.",
+          "severity": "low"
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "analyzed_at": "2026-12-02T16:22:00Z"
+    }
+  },
+  {
+    "ticket_id": 1042,
+    "date_time": "12/01/2026 03:30 PM",
+    "review_process": "Completed",
+    "ticket_status": "Closed",
+    "ticket_priority": "High",
+    "assigned_user_id": 204,
+    "notes": [
+      {
+        "user_id": 204,
+        "text": "Confirmed phishing. Sender domain blocked, 14 copies purged from mailboxes."
+      }
+    ],
+    "email": {
+      "message_id": "AAMkAGI2-1042",
+      "sender": "security@micros0ft-account.example",
+      "sender_domain": "micros0ft-account.example",
+      "subject": "Unusual sign-in activity detected",
+      "body": "We detected a sign-in to your account from Russia. If this was not you, secure your account now: https://micros0ft-account.example/secure. You must act within 24 hours.",
+      "received_time": "2026-12-01T21:30:00Z",
+      "urls": [
+        "https://micros0ft-account.example/secure"
+      ],
+      "has_attachments": false,
+      "attachments": [],
+      "headers": [
+        {
+          "name": "Authentication-Results",
+          "value": "spf=fail; dkim=none; dmarc=fail"
+        }
+      ]
+    },
+    "context": {
+      "sender_domain": "micros0ft-account.example",
+      "urls": [
+        "https://micros0ft-account.example/secure"
+      ],
+      "contains_urls": true,
+      "urgent_language": true,
+      "credential_request": true,
+      "ip_address_urls": []
+    },
+    "ai_analysis": {
+      "classification": "Phishing",
+      "risk_score": 96,
+      "reasoning": "Brand impersonation using a look-alike domain that swaps the letter o for a zero. The message uses a foreign sign-in alert and a 24-hour deadline to push the user to a credential page.",
+      "indicators": [
+        {
+          "name": "Look-alike domain",
+          "detail": "micros0ft-account.example imitates a well-known brand.",
+          "severity": "high"
+        },
+        {
+          "name": "Credential request",
+          "detail": "Asks the user to secure their account through a link.",
+          "severity": "high"
+        },
+        {
+          "name": "Urgency",
+          "detail": "24-hour deadline.",
+          "severity": "medium"
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "analyzed_at": "2026-12-01T21:30:00Z"
+    }
+  },
+  {
+    "ticket_id": 1041,
+    "date_time": "11/30/2026 11:12 AM",
+    "review_process": "Completed",
+    "ticket_status": "Closed",
+    "ticket_priority": "Low",
+    "assigned_user_id": 117,
+    "notes": [
+      {
+        "user_id": 117,
+        "text": "False positive. Legitimate vendor notice, user informed."
+      }
+    ],
+    "email": {
+      "message_id": "AAMkAGI2-1041",
+      "sender": "billing@cloudhost-services.example",
+      "sender_domain": "cloudhost-services.example",
+      "subject": "Your November statement is ready",
+      "body": "Your November statement is now available in the billing portal. No action is required if you are enrolled in autopay. View statement: https://portal.cloudhost-services.example/billing",
+      "received_time": "2026-11-30T17:12:00Z",
+      "urls": [
+        "https://portal.cloudhost-services.example/billing"
+      ],
+      "has_attachments": false,
+      "attachments": [],
+      "headers": [
+        {
+          "name": "Authentication-Results",
+          "value": "spf=pass; dkim=pass; dmarc=pass"
+        }
+      ]
+    },
+    "context": {
+      "sender_domain": "cloudhost-services.example",
+      "urls": [
+        "https://portal.cloudhost-services.example/billing"
+      ],
+      "contains_urls": true,
+      "urgent_language": false,
+      "credential_request": false,
+      "ip_address_urls": []
+    },
+    "ai_analysis": {
+      "classification": "Legitimate",
+      "risk_score": 18,
+      "reasoning": "Billing notice from a known vendor domain with full authentication. The link matches the sending domain and the message explicitly says no action is needed.",
+      "indicators": [
+        {
+          "name": "Authentication passed",
+          "detail": "SPF, DKIM and DMARC all pass.",
+          "severity": "low"
+        },
+        {
+          "name": "Link matches sender",
+          "detail": "Portal link is on the sender's own domain.",
+          "severity": "low"
+        }
+      ],
+      "model": "gpt-4o-mini",
+      "analyzed_at": "2026-11-30T17:12:00Z"
+    }
+  }
+]
